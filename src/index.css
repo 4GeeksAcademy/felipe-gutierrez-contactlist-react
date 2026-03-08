@@ -1,0 +1,46 @@
+.container {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 20px;
+}
+
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 0 auto 10px auto;
+  max-width: 600px;
+}
+
+
+.contact-avatar {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+.contact-info {
+  flex: 1;
+  min-width: 0;             
+  white-space: nowrap;       
+  overflow: hidden;          
+  text-overflow: ellipsis;   
+}
+.contact-actions button {
+  margin-left: 5px;
+}
+
+.formulario {
+  margin: 0 auto;
+  max-width: 400px;
+}

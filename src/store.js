@@ -1,32 +1,43 @@
-export const initialStore=()=>{
-  return{
-    message: null,
-    todos: [
-      {
-        id: 1,
-        title: "Make the bed",
-        background: null,
-      },
-      {
-        id: 2,
-        title: "Do my homework",
-        background: null,
-      }
-    ]
-  }
-}
+export const initialStore = () => {
+    return {
+        contactos: [] // 
+    };
+};
 
 export default function storeReducer(store, action = {}) {
-  switch(action.type){
-    case 'add_task':
+    switch (action.type) {
 
-      const { id,  color } = action.payload
+        case "set_contactos":
+            return { 
+                ...store, 
+                contactos: Array.isArray(action.payload) ? action.payload : [] 
+            };
 
-      return {
-        ...store,
-        todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
-      };
-    default:
-      throw Error('Unknown action.');
-  }    
+     
+        case "agregar_contacto":
+            return { 
+                ...store, 
+                contactos: [...store.contactos, action.payload] 
+            };
+
+   
+        case "actualizar_contacto":
+            return {
+                ...store,
+                contactos: store.contactos.map(c =>
+                    c.id === action.payload.id ? action.payload : c
+                )
+            };
+
+
+        case "eliminar_contacto":
+            return {
+                ...store,
+                contactos: store.contactos.filter(c => c.id !== action.payload)
+            };
+
+
+        default:
+            return store;
+    }
 }
